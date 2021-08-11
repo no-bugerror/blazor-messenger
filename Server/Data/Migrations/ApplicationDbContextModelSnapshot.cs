@@ -16,7 +16,7 @@ namespace messanger.Server.Data.Migrations
 #pragma warning disable 612, 618
             modelBuilder
                 .HasAnnotation("Relational:MaxIdentifierLength", 128)
-                .HasAnnotation("ProductVersion", "5.0.6")
+                .HasAnnotation("ProductVersion", "5.0.8")
                 .HasAnnotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.IdentityColumn);
 
             modelBuilder.Entity("IdentityServer4.EntityFramework.Entities.DeviceFlowCodes", b =>
@@ -266,7 +266,7 @@ namespace messanger.Server.Data.Migrations
                         .HasAnnotation("SqlServer:IdentitySeed", 1)
                         .HasAnnotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.IdentityColumn);
 
-                    b.Property<int>("IdAvatar")
+                    b.Property<int?>("IdAvatar")
                         .HasColumnType("int");
 
                     b.Property<string>("Name")
@@ -278,7 +278,8 @@ namespace messanger.Server.Data.Migrations
                         .HasName("Conversation_pk");
 
                     b.HasIndex("IdAvatar")
-                        .IsUnique();
+                        .IsUnique()
+                        .HasFilter("[IdAvatar] IS NOT NULL");
 
                     b.ToTable("Conversation");
                 });
@@ -436,7 +437,7 @@ namespace messanger.Server.Data.Migrations
                         .HasMaxLength(64)
                         .HasColumnType("nvarchar(64)");
 
-                    b.Property<int>("IdAvatar")
+                    b.Property<int?>("IdAvatar")
                         .HasColumnType("int");
 
                     b.Property<string>("LastName")
@@ -480,7 +481,8 @@ namespace messanger.Server.Data.Migrations
                     b.HasKey("Id");
 
                     b.HasIndex("IdAvatar")
-                        .IsUnique();
+                        .IsUnique()
+                        .HasFilter("[IdAvatar] IS NOT NULL");
 
                     b.HasIndex("NormalizedEmail")
                         .HasDatabaseName("EmailIndex");
@@ -549,9 +551,7 @@ namespace messanger.Server.Data.Migrations
                     b.HasOne("messanger.Server.Models.File", "IdAvatarNavigation")
                         .WithOne("IdConversationNavigation")
                         .HasForeignKey("messanger.Server.Models.Conversation", "IdAvatar")
-                        .HasConstraintName("Conversation_AvatarFile")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
+                        .HasConstraintName("Conversation_AvatarFile");
 
                     b.Navigation("IdAvatarNavigation");
                 });
@@ -652,9 +652,7 @@ namespace messanger.Server.Data.Migrations
                     b.HasOne("messanger.Server.Models.File", "IdAvatarNavigation")
                         .WithOne("IdUserNavigation")
                         .HasForeignKey("messanger.Server.Models.User", "IdAvatar")
-                        .HasConstraintName("User_AvatarFile")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
+                        .HasConstraintName("User_AvatarFile");
 
                     b.Navigation("IdAvatarNavigation");
                 });
