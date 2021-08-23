@@ -270,7 +270,6 @@ namespace messanger.Server.Data.Migrations
                         .HasColumnType("int");
 
                     b.Property<string>("Name")
-                        .IsRequired()
                         .HasMaxLength(64)
                         .HasColumnType("nvarchar(64)");
 
@@ -390,9 +389,6 @@ namespace messanger.Server.Data.Migrations
                         .HasColumnType("int");
 
                     b.Property<string>("IdSender")
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<string>("UserId")
                         .HasColumnType("nvarchar(450)");
 
                     b.HasKey("IdMessage")
@@ -402,7 +398,7 @@ namespace messanger.Server.Data.Migrations
 
                     b.HasIndex("IdParentMessage");
 
-                    b.HasIndex("UserId");
+                    b.HasIndex("IdSender");
 
                     b.ToTable("Message");
                 });
@@ -638,13 +634,16 @@ namespace messanger.Server.Data.Migrations
                         .HasForeignKey("IdParentMessage")
                         .HasConstraintName("Message_ParentMessage");
 
-                    b.HasOne("messanger.Server.Models.User", null)
+                    b.HasOne("messanger.Server.Models.User", "IdSenderNavigation")
                         .WithMany("SentMessages")
-                        .HasForeignKey("UserId");
+                        .HasForeignKey("IdSender")
+                        .HasConstraintName("Message_Sender");
 
                     b.Navigation("IdConversationNavigation");
 
                     b.Navigation("IdParentMessageNavigation");
+
+                    b.Navigation("IdSenderNavigation");
                 });
 
             modelBuilder.Entity("messanger.Server.Models.User", b =>
