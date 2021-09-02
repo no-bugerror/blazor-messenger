@@ -382,6 +382,9 @@ namespace messanger.Server.Data.Migrations
                     b.Property<DateTime>("CreatedAt")
                         .HasColumnType("datetime2");
 
+                    b.Property<DateTime?>("DeletedAt")
+                        .HasColumnType("datetime2");
+
                     b.Property<int>("IdConversation")
                         .HasColumnType("int");
 
