@@ -269,6 +269,9 @@ namespace messanger.Server.Data.Migrations
                     b.Property<int?>("IdAvatar")
                         .HasColumnType("int");
 
+                    b.Property<bool>("IsPrivate")
+                        .HasColumnType("bit");
+
                     b.Property<string>("Name")
                         .HasMaxLength(64)
                         .HasColumnType("nvarchar(64)");
